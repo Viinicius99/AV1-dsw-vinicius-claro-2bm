@@ -1,49 +1,28 @@
 // ========================================
-// APP - CONFIGURAÇÃO DA APLICAÇÃO
+// APP - CONFIGURAÇÃO DA APLICAÇÃO (CS THEME)
 // ========================================
-// Este arquivo é responsável por:
-// - Criar e configurar a aplicação Express
-// - Configurar middlewares
-// - Registrar as rotas
-// - Preparar a aplicação para ser exportada
 
 import express from "express";
-import tarefaRoutes from "./routes/tarefaRoutes.js";
+import weaponRoutes from "./routes/weaponRoutes.js";
 
-// Cria a aplicação Express
 const app = express();
 
-// ========================================
-// MIDDLEWARES
-// ========================================
-
-// Permite que o servidor entenda JSON enviado no corpo da requisição
 app.use(express.json());
-
-// Middleware para parsing de dados URL-encoded (formulários)
 app.use(express.urlencoded({ extended: true }));
 
-// ========================================
-// ROTAS
-// ========================================
-
-// Rota inicial apenas para testar se a API está funcionando
+// Rota base / status
 app.get("/", (req, res) => {
   res.json({
-    mensagem: "API de tarefas funcionando!",
-    versao: "2.0",
+    mensagem: "Counter Strike Arsenal API rodando perfeitamente!",
+    versao: "1.0",
     arquitetura: "MVC"
   });
 });
 
-// Registra as rotas de tarefas
-app.use(tarefaRoutes);
+// Registrar rotas de armas
+app.use(weaponRoutes);
 
-// ========================================
-// TRATAMENTO DE ROTAS NÃO ENCONTRADAS
-// ========================================
-
-// Middleware para capturar rotas não definidas (404)
+// 404 global
 app.use((req, res) => {
   res.status(404).json({
     erro: "Rota não encontrada",
@@ -52,5 +31,4 @@ app.use((req, res) => {
   });
 });
 
-// Exporta a aplicação configurada
 export default app;

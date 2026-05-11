@@ -1,13 +1,18 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
+  output   = "../generated/prisma" 
 }
 
 datasource db {
   provider = "mysql"
+}
+
+// Modelo de Arma (Counter Strike)
+model Weapon {
+  id          Int      @id @default(autoincrement())
+  name        String   // Ex: AK-47, M4A4, AWP
+  category    String   // Ex: Rifle, Pistol, SMG
+  damage      Int      // Dano base
+  price       Int      // Preço na loja do jogo
+  createdAt   DateTime @default(now())
 }
