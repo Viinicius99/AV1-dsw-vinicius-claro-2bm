@@ -26,6 +26,18 @@ export async function criarWeapon(name, category, damage, price) {
   });
 }
 
+// Cria várias armas de uma vez (Array)
+export async function criarVariasWeapons(weaponsArray) {
+  return await prisma.weapon.createMany({
+    data: weaponsArray.map(arma => ({
+      name: arma.name.trim(),
+      category: arma.category.trim(),
+      damage: Number(arma.damage),
+      price: Number(arma.price)
+    }))
+  });
+}
+
 // Atualiza parcialmente uma arma
 export async function atualizarWeapon(id, { name, category, damage, price }) {
   const data = {};

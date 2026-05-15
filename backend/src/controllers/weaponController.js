@@ -20,6 +20,30 @@ export async function buscarWeapon(req, res) {
 }
 
 export async function criarWeapon(req, res) {
+  // 1. Verifica se o que foi recebido é uma lista (Array = colchetes)
+  if (Array.isArray(req.body)) {
+    // 2. Limita para no máximo 10 armas
+    if (req.body.length > 10) {
+      return res.status(400).json({ erro: "Você só pode enviar até 10 armas por requisição." });
+    }
+
+    // 3. Valida se todas as armas da lista possuem os dados obrigatórios
+    for (const arma of req.body) {
+      if (!arma.name || !arma.category || arma.damage === undefined || arma.price === undefined) {
+        return res.status(400).json({ erro: "Todas as armas na lista devem ter name, category, damage e price." });
+      }
+    }
+
+    // 4. Salva a lista no banco de dados e retorna sucesso
+    const resultado = await WeaponModel.criarVariasWeapons(req.body);
+    return res.status(201).json({ 
+      mensagem: `${resultado.count} armas adicionadas ao arsenal com sucesso!` 
+    });
+  }
+
+  // ============================================
+  // Comportamento original para apenas UMA arma
+  // ============================================
   const { name, category, damage, price } = req.body;
   if (!name || !category || damage === undefined || price === undefined) {
     return res.status(400).json({ erro: "Informe name, category, damage e price para a arma." });
